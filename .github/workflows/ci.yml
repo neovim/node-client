@@ -60,7 +60,8 @@ jobs:
           - os: windows-latest
             NIGHTLY: nvim-win64.zip
             NVIM_BIN_PATH: nvim-win64/bin
-            EXTRACT: unzip
+            # pwsh builtin; the Windows image lacks `unzip`: https://github.com/actions/runner-images/issues/15504
+            EXTRACT: Expand-Archive -DestinationPath .
 
     runs-on: ${{ matrix.os }}
 
