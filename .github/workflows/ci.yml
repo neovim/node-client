@@ -96,10 +96,11 @@ jobs:
         run: npm ci
 
       - name: build
+        # Dev tooling (babel, mocha) requires newer Node.js.
+        if: matrix.node != '16' && matrix.node != '18'
         run: npm run build
 
       - name: test
-        # Test tooling (mocha) requires newer Node.js.
         if: matrix.node != '16' && matrix.node != '18'
         run: |
           echo $PATH
@@ -110,7 +111,9 @@ jobs:
 
       - name: test (old Node.js)
         if: matrix.node == '16' || matrix.node == '18'
-        run: node packages/neovim/scripts/test-old.js
+        run: |
+          npm run build -w packages/neovim
+          node packages/neovim/scripts/test-old.js
 
       - uses: codecov/codecov-action@v7
         if: matrix.node == '20'
